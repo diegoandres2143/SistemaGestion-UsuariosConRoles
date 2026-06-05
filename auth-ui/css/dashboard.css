@@ -1,4 +1,3 @@
-/* Estilos del dashboard adaptados al look & feel del login */
 .dashboard-page {
 	min-height: 100vh;
 	background: linear-gradient(135deg, #a0e6e6, #0077be, #001f3f, #4b0082) fixed;
@@ -6,11 +5,8 @@
 	position: relative;
 }
 
-/* (Opcional) Si deseas un vídeo de fondo como en login, puedes agregar una capa similar,
-   pero por simplicidad mantenemos fondo oscuro. */
-
 .dashboard-navbar {
-	background: rgba(0, 0, 0, 0.38);  /* mismo que login-navbar */
+	background: rgba(0, 0, 0, 0.38);
 	backdrop-filter: blur(12px);
 	border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 	padding: 12px 0;
@@ -40,8 +36,7 @@
 
 .dashboard-nav-button:hover,
 .dashboard-nav-button:focus {
-	background: #7b4bd8;   /* morado del login */
-	color: #ffffff;
+	background: #7b4bd8;
 	border-color: #7b4bd8;
 }
 
@@ -75,7 +70,7 @@
 	color: #ffffff;
 	border-radius: 28px;
 	padding: 28px 30px;
-	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); /* sombra similar a login-card */
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -89,7 +84,7 @@
 	letter-spacing: 0.18em;
 	font-size: 12px;
 	font-weight: 700;
-	color: #46b0c0;   /* acento celeste del login */
+	color: #46b0c0;
 }
 
 .dashboard-title {
@@ -130,18 +125,17 @@
 	padding-top: 24px;
 }
 
-/* Tarjetas estilo login-card: fondo blanco, bordes redondeados, sombra suave */
 .dashboard-stat-card,
 .dashboard-panel,
 .dashboard-modal {
-	background: rgba(255, 255, 255, 0.94);  /* semi-transparente como login-card */
+	background: rgba(255, 255, 255, 0.94);
 	border: 1px solid rgba(255, 255, 255, 0.55);
 	border-radius: 24px;
-	backdrop-filter: blur(10px);   /* añadimos blur para simular la tarjeta del login */
+	backdrop-filter: blur(10px);
 	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
-/* Ajuste para stat-card (fondo sólido? preferimos mantener la coherencia) */
+
 .dashboard-stat-card {
 	padding: 24px 22px;
 	height: 100%;
@@ -151,7 +145,7 @@
 	width: 52px;
 	height: 52px;
 	border-radius: 16px;
-	background: #7b4bd8;  /* morado del login */
+	background: #7b4bd8;
 	color: #ffffff;
 	display: grid;
 	place-items: center;
@@ -165,7 +159,7 @@
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
-	color: #666666;  /* gris como en login */
+	color: #666666;
 }
 
 .dashboard-stat-value {
@@ -210,13 +204,12 @@
 .dashboard-inline-button,
 .dashboard-action-button,
 .dashboard-save-button {
-	border-radius: 14px;   /* como login-button */
+	border-radius: 14px;
 	font-weight: 700;
-	padding: 12px 18px;    /* más parecido al login */
+	padding: 12px 18px;
 	transition: all 0.2s ease;
 }
 
-/* Botones principales estilo login-button */
 .dashboard-inline-button,
 .dashboard-action-button {
 	background-color: #7b4bd8;
@@ -288,7 +281,6 @@
 	min-width: 190px;
 }
 
-/* Modal con estilo login */
 .dashboard-modal {
 	background: rgba(255, 255, 255, 0.96);
 	backdrop-filter: blur(10px);
@@ -336,7 +328,6 @@
 	transform: translateY(-1px);
 }
 
-/* Responsive igual que antes */
 @media (max-width: 991px) {
 	.dashboard-hero-card {
 		flex-direction: column;

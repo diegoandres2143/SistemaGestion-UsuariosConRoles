@@ -2,7 +2,10 @@ package com.joydev.authbackendapi.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -35,4 +38,16 @@ public class User {
 
     @Builder.Default
     private boolean enabled = true;
+
+    @Builder.Default
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20, columnDefinition = "varchar(20) default 'CLIENT'")
+    private UserType userType = UserType.CLIENT;
+
+    @PrePersist
+    public void applyDefaults() {
+        if (userType == null) {
+            userType = UserType.CLIENT;
+        }
+    }
 }
