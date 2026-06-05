@@ -92,6 +92,45 @@ npx http-server -p 5500
 
 > **Importante:** El backend está configurado con CORS para aceptar peticiones desde `http://127.0.0.1:5500` y `http://localhost:5500`. Si usas otro puerto, debes modificar `CorsConfig.java`.
 
+## Documentación de la API (Swagger)
+
+La aplicación incluye documentación interactiva de la API mediante Swagger/OpenAPI.
+
+Una vez que el backend esté en ejecución, puedes acceder a la documentación desde tu navegador:
+
+### Swagger UI
+
+```text
+http://localhost:9090/swagger-ui/index.html
+```
+
+Desde esta interfaz podrás:
+
+- Consultar todos los endpoints disponibles.
+- Ver los parámetros requeridos por cada operación.
+- Revisar los modelos de petición y respuesta.
+- Ejecutar peticiones directamente desde el navegador.
+- Probar los servicios de autenticación y administración sin herramientas externas.
+
+### Especificación OpenAPI (JSON)
+
+También puedes acceder a la definición OpenAPI en formato JSON:
+
+```text
+http://localhost:9090/v3/api-docs
+```
+
+Esta especificación puede importarse en herramientas como:
+
+- Postman
+- Insomnia
+- Swagger Editor
+- OpenAPI Generator
+
+para generar colecciones, clientes HTTP o documentación adicional.
+
+> **Nota:** Swagger UI solo estará disponible cuando el backend esté ejecutándose correctamente en el puerto `9090`.
+
 ## Uso de la aplicación
 
 ### Registro de nuevo usuario
