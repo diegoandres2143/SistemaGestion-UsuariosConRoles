@@ -4,8 +4,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.joydev.authbackendapi.entity.UserType;
 import com.joydev.authbackendapi.entity.User;
+import com.joydev.authbackendapi.entity.UserType;
 import com.joydev.authbackendapi.entity.dto.AuthRequest;
 import com.joydev.authbackendapi.entity.dto.RegisterUserRequest;
 import com.joydev.authbackendapi.entity.dto.UpdateUserRequest;
@@ -41,23 +41,25 @@ public class AuthService {
         return true;
     }
 
-    public boolean login(AuthRequest authRequest) {
-        if (!userRepository.existsByUsername(authRequest.getUsername()))
-            throw new IllegalArgumentException("Incorrect Username or Password");
+    public UserSummaryResponse login(AuthRequest authRequest) {
+        String email = authRequest.getEmail();
+        if (!userRepository.existsByEmail(email))
+            throw new IllegalArgumentException("Incorrect Email or Password");
 
-        User user = userRepository.findByUsername(authRequest.getUsername())
-            .orElseThrow(() -> new IllegalArgumentException("Incorrect Username or Password"));
-    
+        User user = userRepository.findByEmail(email)
+            .orElseThrow(() -> new IllegalArgumentException("Incorrect Email or Password"));
+
         if (!user.getPassword().equals(authRequest.getPassword()))
-            throw new IllegalArgumentException("Incorrect Username or Password");
+            throw new IllegalArgumentException("Incorrect Email or Password");
 
-        return true;
+        return toSummary(user);
     }
 
     public boolean update(Long cedula, UpdateUserRequest userToUpdate) {
         User user = userRepository.findByCedula(cedula)
             .orElseThrow(() -> new IllegalArgumentException("User not found: " + cedula));
 
+        // Validar que username y email no estén en uso por otro usuario
         if (!user.getUsername().equals(userToUpdate.getUsername()) && userRepository.existsByUsername(userToUpdate.getUsername()))
             throw new IllegalArgumentException("Username already exist: " + userToUpdate.getUsername());
 
@@ -70,6 +72,11 @@ public class AuthService {
 
         if (userToUpdate.getUserType() != null) {
             user.setUserType(userToUpdate.getUserType());
+        }
+        
+        // Actualizar enabled solo si viene explícitamente (no null)
+        if (userToUpdate.getEnabled() != null) {
+            user.setEnabled(userToUpdate.getEnabled());
         }
 
         userRepository.save(user);

@@ -17,4 +17,6 @@ public class UpdateUserRequest {
     private String password;
 
     private UserType userType;
+
+    private Boolean enabled; 
 }
