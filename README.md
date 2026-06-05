@@ -154,6 +154,18 @@ Esta especificación puede importarse en:
 
 ## Uso de la aplicación
 
+
+### Usuarios de prueba precargados
+
+La base de datos ya incluye los siguientes usuarios para facilitar las pruebas:
+
+| Cedula | Email               | Username  | Contraseña  | Rol     |
+|--------|---------------------|-----------|-------------|---------|
+| 1000   | admin@example.com   | JoyAdmin  | admin123*   | ADMIN   |
+| 1001   | pedro@example.com   | Pedro     | pedro123*   | CLIENT  |
+
+Puedes iniciar sesión directamente con estas credenciales sin necesidad de registrarte.
+
 ### Registro de nuevo usuario
 
 1. Accede a la página de registro.
