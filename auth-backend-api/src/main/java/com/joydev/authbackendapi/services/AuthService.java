@@ -68,7 +68,10 @@ public class AuthService {
 
         user.setUsername(userToUpdate.getUsername());
         user.setEmail(userToUpdate.getEmail());
-        user.setPassword(userToUpdate.getPassword());
+        String newPassword = userToUpdate.getPassword();
+        if (newPassword != null && !newPassword.isBlank()) {
+            user.setPassword(newPassword);
+        }
 
         if (userToUpdate.getUserType() != null) {
             user.setUserType(userToUpdate.getUserType());

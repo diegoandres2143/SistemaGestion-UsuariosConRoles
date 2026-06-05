@@ -12,6 +12,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/admin.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
 </head>
 <body class="admin-page">
     <nav class="navbar navbar-expand-lg admin-navbar sticky-top">
@@ -22,7 +23,7 @@
             </a>
 
             <div class="ms-auto d-flex align-items-center gap-2 gap-md-3">
-                <span class="admin-user-chip">
+                <span class="admin-user-chip" id="adminNavbarName">
                     <i class="bi bi-person-badge me-1" aria-hidden="true"></i>
                     Admin principal
                 </span>
@@ -109,7 +110,7 @@
                                     <th>Correo electrónico</th>
                                     <th>Rol</th>
                                     <th>Estado</th>
-                                    <th class="text-end">Acciones</th>
+                                    <th>Acciones</th>
                                 </tr>
                             </thead>
                             <tbody id="adminUsersTableBody">
@@ -241,6 +242,10 @@
                                 <option value="suspended">Suspendido</option>
                             </select>
                         </div>
+                        <div class="col-12">
+                            <label for="editPassword" class="form-label">Nueva contraseña (opcional)</label>
+                            <input type="password" class="form-control admin-modal-input" id="editPassword" placeholder="Dejar vacío para no cambiar">
+                        </div>  
                     </form>
                 </div>
                 <div class="modal-footer admin-modal-footer">

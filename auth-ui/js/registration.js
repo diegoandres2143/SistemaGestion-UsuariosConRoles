@@ -24,14 +24,15 @@ document.getElementById("registerForm").addEventListener("submit", async (e) => 
     const cedula = Date.now();
     
     try {
+        // El backend puede devolver true, un objeto o simplemente un 201.
+        // Como fetchAPI lanza error si no es 2xx, podemos asumir éxito si no hay excepción.
         await fetchAPI("/auth/register", {
             method: "POST",
             body: JSON.stringify({
-                cedula,
+                cedula: cedula,
                 username: nombre,
-                email,
-                password,
-                userType: "CLIENT"
+                email: email,
+                password: password
             })
         });
         
@@ -41,10 +42,7 @@ document.getElementById("registerForm").addEventListener("submit", async (e) => 
         }, 2000);
         
     } catch (error) {
-        // Intentar mostrar el mensaje específico del backend
-        if (error.message.includes("Username already exist") ||
-            error.message.includes("Email already exist") ||
-            error.message.includes("Cedula already exist")) {
+        if (error.message.includes("already exist") || error.message.includes("duplicate")) {
             showAlert("El usuario, correo o cédula ya están registrados", "danger");
         } else {
             showAlert("Error al registrar: " + error.message, "danger");

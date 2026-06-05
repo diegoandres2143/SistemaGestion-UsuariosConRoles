@@ -3,6 +3,12 @@ if (!user || user.userType !== "ADMIN") {
     window.location.href = "dashboard.html";
 }
 
+// CAMBIO: Inyectar dinámicamente el nombre del administrador en el navbar
+const navbarNameEl = document.getElementById("adminNavbarName");
+if (navbarNameEl && user.username) {
+    navbarNameEl.innerHTML = `<i class="bi bi-person-badge me-1" aria-hidden="true"></i> ${escapeHtml(user.username)}`;
+}
+
 let currentUsers = [];
 let currentEditUserId = null;
 let currentDeleteUserId = null;
@@ -55,7 +61,6 @@ function renderTable(users) {
             : '<span class="admin-status-pill admin-status-suspended">Suspendido</span>';
         
         const actionsCell = document.createElement("td");
-        actionsCell.className = "text-end";
         
         const editBtn = document.createElement("button");
         editBtn.type = "button";
@@ -129,7 +134,7 @@ if (createSaveBtn) {
         const username = createName.value.trim();
         const email = createEmail.value.trim();
         const password = createPassword.value;
-        const userType = createRole.value;   // ← CORREGIDO
+        const userType = createRole.value;
         
         if (!username || !email || !password) {
             showAlert("Complete todos los campos", "warning");
@@ -147,7 +152,7 @@ if (createSaveBtn) {
             createName.value = "";
             createEmail.value = "";
             createPassword.value = "";
-            createRole.value = "CLIENT";     // ← CORREGIDO
+            createRole.value = "CLIENT";
             await loadUsers();
         } catch (error) {
             showAlert("Error al crear usuario: " + error.message, "danger");
@@ -155,20 +160,22 @@ if (createSaveBtn) {
     });
 }
 
-// ---------- EDITAR USUARIO (incluye estado) ----------
+// ---------- EDITAR USUARIO ----------
 const editModal = document.getElementById("editUserModal");
 const editName = document.getElementById("editName");
 const editEmail = document.getElementById("editEmail");
 const editRole = document.getElementById("editRole");
 const editStatus = document.getElementById("editStatus");
+const editPassword = document.getElementById("editPassword");   // nuevo campo
 const editSaveBtn = editModal ? editModal.querySelector(".admin-save-button") : null;
 
 function openEditModal(userData) {
     currentEditUserId = userData.cedula;
     editName.value = userData.username;
     editEmail.value = userData.email;
-    editRole.value = userData.userType;          // ← CORREGIDO
+    editRole.value = userData.userType;          // "CLIENT" o "ADMIN"
     editStatus.value = userData.enabled ? "Activo" : "suspended";
+    editPassword.value = "";                     // siempre limpio al abrir
     const modal = new bootstrap.Modal(editModal);
     modal.show();
 }
@@ -177,26 +184,29 @@ if (editSaveBtn) {
     editSaveBtn.addEventListener("click", async () => {
         const username = editName.value.trim();
         const email = editEmail.value.trim();
-        const userType = editRole.value;         // ← CORREGIDO
+        const userType = editRole.value;
         const enabled = editStatus.value === "Activo";
+        const newPassword = editPassword.value;   // puede ser vacío
         
         if (!username || !email) {
             showAlert("Nombre y correo son obligatorios", "warning");
             return;
         }
         
-        const newPassword = prompt("Ingrese la nueva contraseña para el usuario (si no desea cambiarla, escriba la actual):");
-        if (!newPassword) {
-            showAlert("Debe proporcionar una contraseña", "warning");
-            return;
+        // Construir el objeto solo con los campos que siempre se actualizan
+        const updateData = {
+            username: username,
+            email: email,
+            userType: userType,
+            enabled: enabled
+        };
+        
+        // Solo incluir password si el usuario escribió algo
+        if (newPassword && newPassword.trim() !== "") {
+            updateData.password = newPassword;
         }
         
         try {
-            const updateData = {
-                username, email,
-                password: newPassword,
-                userType, enabled
-            };
             await fetchAPI(`/admin/users/${currentEditUserId}`, {
                 method: "PUT",
                 body: JSON.stringify(updateData)
