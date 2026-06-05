@@ -24,8 +24,6 @@ document.getElementById("registerForm").addEventListener("submit", async (e) => 
     const cedula = Date.now();
     
     try {
-        // El backend puede devolver true, un objeto o simplemente un 201.
-        // Como fetchAPI lanza error si no es 2xx, podemos asumir éxito si no hay excepción.
         await fetchAPI("/auth/register", {
             method: "POST",
             body: JSON.stringify({
@@ -38,7 +36,7 @@ document.getElementById("registerForm").addEventListener("submit", async (e) => 
         
         showAlert("Registro exitoso. Ya puede iniciar sesión.", "success");
         setTimeout(() => {
-            window.location.href = "login.html";
+            window.location.href = "index.html";
         }, 2000);
         
     } catch (error) {

@@ -1,5 +1,5 @@
 const user = getSessionUser();
-if (!user) window.location.href = "login.html";
+if (!user) window.location.href = "index.html";
 
 // Mostrar datos
 document.getElementById("dashboardUserName").innerHTML = `Bienvenido, ${user.username}`;
@@ -14,7 +14,6 @@ if (statusBadge) {
     statusBadge.className = user.enabled ? "badge bg-success" : "badge bg-danger";
 }
 
-document.getElementById("registerDate").innerText = "No disponible";
 document.getElementById("lastAccess").innerText = new Date().toLocaleString();
 
 // Modal
@@ -74,7 +73,7 @@ if (deleteAccountBtn) {
                 await fetchAPI(`/auth/${user.cedula}/disable`, { method: "POST" });
                 clearSession();
                 showAlert("Cuenta deshabilitada. Serás redirigido al login.", "info");
-                setTimeout(() => window.location.href = "login.html", 2000);
+                setTimeout(() => window.location.href = "index.html", 2000);
             } catch (error) {
                 showAlert("Error al deshabilitar: " + error.message, "danger");
             }
@@ -88,6 +87,6 @@ if (logoutBtn) {
     logoutBtn.addEventListener("click", (e) => {
         e.preventDefault();
         clearSession();
-        window.location.href = "login.html";
+        window.location.href = "index.html";
     });
 }

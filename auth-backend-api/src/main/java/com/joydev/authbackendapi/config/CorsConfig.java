@@ -9,10 +9,14 @@ public class CorsConfig implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/api/**")            // aplica a todos los endpoints que empiecen con /api
-                .allowedOriginPatterns("*") 
-                .allowedMethods("GET", "POST", "PUT", "DELETE")   // métodos HTTP permitidos
-                .allowedHeaders("*")                              // todos los headers
-                .allowCredentials(true);                          // si necesitas enviar cookies o credenciales
+        registry.addMapping("/api/**")
+                .allowedOrigins(
+                    "https://sistema-gestion-usuarios-con-roles.vercel.app",
+                    "http://localhost:5500",
+                    "http://127.0.0.1:5500"
+                )
+                .allowedMethods("GET", "POST", "PUT", "DELETE")
+                .allowedHeaders("*")
+                .allowCredentials(true);
     }
 }

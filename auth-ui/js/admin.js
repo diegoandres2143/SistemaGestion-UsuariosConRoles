@@ -3,7 +3,6 @@ if (!user || user.userType !== "ADMIN") {
     window.location.href = "dashboard.html";
 }
 
-// CAMBIO: Inyectar dinámicamente el nombre del administrador en el navbar
 const navbarNameEl = document.getElementById("adminNavbarName");
 if (navbarNameEl && user.username) {
     navbarNameEl.innerHTML = `<i class="bi bi-person-badge me-1" aria-hidden="true"></i> ${escapeHtml(user.username)}`;
@@ -257,7 +256,7 @@ if (logoutAdminBtn) {
     logoutAdminBtn.addEventListener("click", (e) => {
         e.preventDefault();
         clearSession();
-        window.location.href = "login.html";
+        window.location.href = "index.html";
     });
 }
 
