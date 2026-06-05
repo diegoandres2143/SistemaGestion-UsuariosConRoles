@@ -1,0 +1,16 @@
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: 'Montserrat', sans-serif;
+	color: #111111;
+	background: #0f0f0f;
+	overflow-x: hidden;
+}

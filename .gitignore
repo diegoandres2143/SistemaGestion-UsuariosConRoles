@@ -1,0 +1,72 @@
+# Compiled class files
+*.class
+
+# Log files
+*.log
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Maven
+target/
+**/target/
+.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+.project
+.classpath
+.settings/
+.idea/
+*.iml
+*.iws
+.vscode/
+
+# NetBeans
+nbproject/private/
+nbbuild/
+dist/
+.nb-gradle/
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Environment
+.env
+.env.*
+
+# Logs and temp files
+logs/
+*.tmp
+*.temp
+
+# Generated files
+out/
+generated/
+
+# Spring Boot
+*.jar
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+
+# Distribution
+dist/
+
+# Coverage
+coverage/
+*.lcov
+
+# Temporary files
+*.swp
+*.swo
